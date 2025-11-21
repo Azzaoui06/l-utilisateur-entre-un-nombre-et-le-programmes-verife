@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu de devinette</title>
+</head>
+<body>
+    <h1> * donnes une nombre entre 1 et 10</h1>
+    <button onclick="jouer()">entre le nombre</button>
+
+    <script>
+        function jouer() {
+            let secret = Math.floor(Math.random() * 10) + 1;
+            let tentatives = 0;
+            let proposition;
+
+            while (proposition != secret) {
+                proposition = parseInt(prompt("Devinez un nombre entre 1 et 10 :"));
+                tentatives++;
+
+                if (proposition < secret) {
+                    alert("Trop petit !");
+                } else if (proposition > secret) {
+                    alert("Trop grand !");
+                }
+            }
+
+            alert("Bravo ! Vous avez trouvé le nombre " + secret + " en " + tentatives + " tentatives.");
+        }
+    </script>
+</body>
+</html>
